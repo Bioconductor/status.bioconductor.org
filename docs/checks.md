@@ -187,9 +187,11 @@ fi
 A new branch writes `pass` or `fail` to `/tmp/check`; incident handling,
 logging and notification are shared. `statscheck` is the model for a check on
 content rather than reachability: it extracts a date with
-`grep -oP "Data as of \K[^<]+"` and compares it with the current time. It uses
-GNU `grep -P` and `date -d`, which the `ubuntu-latest` runners provide and
-macOS does not.
+`grep -oP "Data as of \K[^<]+"`, parses it with Python and compares it with
+the current time. It uses GNU `grep -P`, which the `ubuntu-latest` runners
+provide and macOS does not. Parse dates in Python rather than with `date -d`:
+the uutils `date` on ubuntu-26.04 runners accepts fewer formats than GNU
+`date`.
 
 ## Opening or closing an incident by hand
 

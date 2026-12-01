@@ -122,9 +122,6 @@ of `logs/<System>.csv`, which records the status line the runner saw.
   served from.
 - A CDN answers from cache while the origin is down. Probe a path the CDN does
   not cache, if there is one.
-- `statscheck` passes when the statistics page cannot be fetched or has no
-  `Data as of` date; see
-  [architecture.md](architecture.md#known-limitations).
 
 ## `statscheck` fails but the statistics page loads
 
@@ -137,6 +134,10 @@ curl -s https://bioconductor.org/packages/stats/bioc/ | grep -o 'Data as of [^<]
 
 The fix is in the pipeline that produces the statistics, not in this
 repository.
+
+If the date is recent, the check could not read it. It expects
+`<day> <month> <year>` after `Data as of`, as in `Tue. 1 Dec 2026`; the run
+log shows `No date found in` with the text it read, or a Python `ValueError`.
 
 ## The check step times out or retries
 

@@ -62,8 +62,8 @@ title, initial severity and system name.
   an `HTTP` status line in the response, including those of followed
   redirects, contains `200`.
 - **`statscheck`** fetches the page, reads the date after `Data as of`, and
-  fails when that date is more than 60 hours old. It is used for
-  <https://bioconductor.org/packages/stats/bioc/>, which keeps returning 200
+  fails when that date is more than 60 hours old or cannot be read. It is used
+  for <https://bioconductor.org/packages/stats/bioc/>, which keeps returning 200
   when the statistics stop updating.
 
 A new type is a new branch of the `if`/`elif` at the top of the script. It must
@@ -196,8 +196,6 @@ The page reports outages within minutes to an hour. It is not a paging system.
 - The `Slack app` check probes `http://slack.bioconductor.org`, which
   redirects to `https://git.bioconductor.org/`, so the component reports the
   health of git.bioconductor.org.
-- `statscheck` passes when the page cannot be fetched or has no `Data as of`
-  date: GNU `date -d ""` returns the start of the current day.
 - The check step's exit status is that of its last command, so a failed
   `git push` leaves the run green while nothing is published.
   `nick-fields/retry` retries the step only when it exceeds its 10-minute
