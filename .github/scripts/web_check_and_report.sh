@@ -36,7 +36,9 @@ if [ "$CHECKTYPE" == "webcheck" ]; then
     echo "fail" > /tmp/check
   fi
 elif [ "$CHECKTYPE" == "statscheck" ]; then
-  date_string=$(curl -s "$WEBURL" | grep -oP "Data as of \K[^<]+")
+  curl -s -L -D /tmp/curlcheck-$DATE -o /tmp/statspage-$DATE "$WEBURL"
+  date_string=$(grep -m 1 -oP "Data as of \K[^<]+" /tmp/statspage-$DATE)
+  rm -f /tmp/statspage-$DATE
   extracted_date=$(date -d "$date_string" +%s)
   current_date=$(date +%s)
   difference=$((current_date - extracted_date))
