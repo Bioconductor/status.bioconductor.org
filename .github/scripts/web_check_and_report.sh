@@ -39,11 +39,18 @@ elif [ "$CHECKTYPE" == "statscheck" ]; then
   curl -s -L -D /tmp/curlcheck-$DATE -o /tmp/statspage-$DATE "$WEBURL"
   date_string=$(grep -m 1 -oP "Data as of \K[^<]+" /tmp/statspage-$DATE)
   rm -f /tmp/statspage-$DATE
-  extracted_date=$(date -d "$date_string" +%s)
-  current_date=$(date +%s)
-  difference=$((current_date - extracted_date))
-  hours=$((difference / 3600))
-  if [ $hours -gt 60 ]; then
+  # The page writes dates as "Tue. 1 Dec 2026", which `date -d` on ubuntu-26.04 (uutils coreutils) rejects
+  extracted_date=$(python3 -I -c '
+import datetime, re, sys
+m = re.search(r"(\d{1,2}) ([A-Za-z]{3})[A-Za-z]*\.? (\d{4})", sys.argv[1])
+if not m:
+    sys.exit("No date found in %r" % sys.argv[1])
+d = datetime.datetime.strptime(" ".join(m.groups()), "%d %b %Y")
+print(int(d.replace(tzinfo=datetime.timezone.utc).timestamp()))
+' "$date_string")
+  if [ -z "$extracted_date" ]; then
+    echo "fail" > /tmp/check
+  elif [ $(( ($(date +%s) - extracted_date) / 3600 )) -gt 60 ]; then
     echo "fail" > /tmp/check
   else
     echo "pass" > /tmp/check
