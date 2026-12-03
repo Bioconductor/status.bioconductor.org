@@ -1,8 +1,8 @@
 ---
 title: (Auto-detected) Bioconductor Workshop Service Down
 date: 2026-12-03 12:10:58
-resolved: false
-# resolvedWhen: 
+resolved: true
+resolvedWhen: 2026-12-03 12:34:12
 # Possible severity levels: down, disrupted, notice
 severity: disrupted
 affected:
