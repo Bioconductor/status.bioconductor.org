@@ -48,7 +48,9 @@ jobs:
         uses: actions/checkout@v7
         with:
           submodules: recursive
+          # enableGitInfo reads every commit and tree but no old file contents, so the log file history is not downloaded
           fetch-depth: 0
+          filter: blob:none
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v6

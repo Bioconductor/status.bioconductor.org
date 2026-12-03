@@ -113,22 +113,20 @@ git rev-list --count origin/main
 gh api repos/Bioconductor/status.bioconductor.org --jq .size   # KiB
 ```
 
-The cost shows up in clone time. The deploy workflow clones full history
-(`fetch-depth: 0`) and its checkout step takes about half an hour, which delays
-every incident's appearance on the page by the same amount.
+The cost shows up in clone time: a full clone downloads every version of every
+log file. The deploy workflow clones with `filter: blob:none`, which skips
+those versions but still downloads every commit and tree, so its checkout
+grows with the number of commits.
 
 ### Recommended changes
 
 Not applied in this repository; each needs testing before adoption.
 
-1. **Partial clone in the deploy workflow.** Hugo's git information needs
-   commits and trees, not file contents. `filter: blob:none` on the
-   `actions/checkout` step skips the log file versions.
-2. **Rotate the logs.** Move each year's rows to `logs/<year>/` so the files
+1. **Rotate the logs.** Move each year's rows to `logs/<year>/` so the files
    rewritten on every run stay small.
-3. **Commit logs less often.** Record a row only when a system's state changes,
+2. **Commit logs less often.** Record a row only when a system's state changes,
    or keep the per-run rows outside the repository.
-4. **Archive and truncate.** Push the full history to an archive repository and
+3. **Archive and truncate.** Push the full history to an archive repository and
    restart `main` from a single commit. This keeps incident URLs but drops the
    history `enableGitInfo` reads for last-modified dates.
 
