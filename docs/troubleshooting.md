@@ -17,7 +17,7 @@ from the workflows, not the site: Actions → **Scheduled checks**.
 
 1. A commit that only changes `logs/` does not start a deploy. Only commits
    that open, change or close an incident do.
-2. Actions → **Deploy Hugo site to Pages**. A deploy takes about half an hour
+2. Actions → **Deploy Hugo site to Pages**. A deploy takes a few minutes
    and only one runs at a time, so a new incident can wait behind a running
    deploy.
 3. If the deploy failed, read its log; build failures are covered below.

@@ -152,12 +152,14 @@ all under `logs/`, and on manual dispatch. It installs Hugo extended at
 history (`fetch-depth: 0`, used by `enableGitInfo` in `config.yml` for
 last-modified dates), builds with
 `hugo --gc --minify --baseURL <Pages URL>` and deploys the `public/` artifact.
+The checkout is a partial clone (`filter: blob:none`): every commit and tree,
+but file contents only for the checked-out commit, so old versions of the log
+files are not downloaded. Hugo's git information reads commits and trees only.
 The deploy concurrency group is `pages`; a running deploy is never cancelled.
 
-The full-history checkout takes most of the run, about half an hour; the Hugo
-build itself takes under a minute. An incident therefore reaches the site
-about half an hour after the check that opened it, longer when another deploy
-is running; the Slack notification is sent by the check run itself.
+A deploy takes a few minutes. An incident reaches the site that long after the
+check that opened it, longer when another deploy is running; the Slack
+notification is sent by the check run itself.
 
 ## Published outputs
 
@@ -184,7 +186,7 @@ and Netlify.
 | `down` | second consecutive failing run |
 | Resolution | one passing run from `disrupted`, two from `down` |
 | `statscheck` threshold | 60 hours |
-| Site update | one deploy run, about half an hour |
+| Site update | one deploy run, a few minutes |
 
 The page reports outages within minutes to an hour. It is not a paging system.
 

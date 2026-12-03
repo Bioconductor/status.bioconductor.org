@@ -33,7 +33,7 @@ git push
 ```
 
 The push changes `content/`, so it starts a deploy. The notice is on the page
-when the deploy finishes, about half an hour later.
+when the deploy finishes, a few minutes later.
 
 From that deploy on, the page shows `Main site` as "Maintenance" and its header
 reads "Please read announcement", whatever the notice's `date`. The notice

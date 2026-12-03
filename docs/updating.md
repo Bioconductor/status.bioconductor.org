@@ -155,7 +155,7 @@ Rollback: revert the commit and run `git submodule update` locally.
 
 | Action | Workflows | What depends on it |
 |---|---|---|
-| `actions/checkout` | all | `checks.yaml` pushes with the `PAT` it persists (`persist-credentials: true`); `hugo.yaml` needs `submodules: recursive` and `fetch-depth: 0` |
+| `actions/checkout` | all | `checks.yaml` pushes with the `PAT` it persists (`persist-credentials: true`); `hugo.yaml` needs `submodules: recursive`, `fetch-depth: 0` and `filter: blob:none` |
 | `nick-fields/retry` | `checks.yaml` | Inputs `timeout_minutes`, `max_attempts`, `shell`, `command` |
 | `slackapi/slack-github-action` | `checks.yaml` | Inputs `method`, `token`, `payload-file-path` |
 | `actions/configure-pages`, `actions/upload-pages-artifact`, `actions/deploy-pages` | `hugo.yaml` | Update together; `upload-pages-artifact` leaves out hidden files unless `include-hidden-files` is set |
