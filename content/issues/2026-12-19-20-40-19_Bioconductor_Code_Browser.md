@@ -1,8 +1,8 @@
 ---
 title: (Auto-detected) Bioconductor Code Browser Down
 date: 2026-12-20 01:42:35
-resolved: false
-# resolvedWhen: 
+resolved: true
+resolvedWhen: 2026-12-20 01:49:00
 # Possible severity levels: down, disrupted, notice
 severity: disrupted
 affected:
