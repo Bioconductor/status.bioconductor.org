@@ -4,7 +4,7 @@ date: 2026-12-20 08:38:20
 resolved: false
 # resolvedWhen: 
 # Possible severity levels: down, disrupted, notice
-severity: disrupted
+severity: down
 affected:
   - Bioconductor Code Search
 section: issue
