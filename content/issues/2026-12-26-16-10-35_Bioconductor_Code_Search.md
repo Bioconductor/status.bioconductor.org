@@ -1,8 +1,8 @@
 ---
 title: (Auto-detected) Bioconductor Code Search Down
 date: 2026-12-26 21:12:49
-resolved: false
-# resolvedWhen: 
+resolved: true
+resolvedWhen: 2026-12-26 21:17:15
 # Possible severity levels: down, disrupted, notice
 severity: disrupted
 affected:
